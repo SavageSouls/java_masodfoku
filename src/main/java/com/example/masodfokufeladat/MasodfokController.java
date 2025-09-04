@@ -1,14 +1,61 @@
 package com.example.masodfokufeladat;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TextField;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class MasodfokController {
+    @FXML
+    public TextField textFielda;
+    @FXML
+    public TextField textFieldb;
+    @FXML
+    public TextField textFieldc;
+    @FXML
+    public Button buttonSolve;
+    @FXML
+    public ListView listview_Solution;
     @FXML
     private Label welcomeText;
 
     @FXML
     protected void onHelloButtonClick() {
         welcomeText.setText("Welcome to JavaFX Application!");
+    }
+    @FXML
+    protected void onSolveButtonClick(){
+        // TODO - implement method
+        //System.out.println("onSolveButtonClickStart");
+
+        //get a, b, c
+        double a = Double.parseDouble(textFielda.getText());
+        double b = Double.parseDouble(textFieldb.getText());
+        double c = Double.parseDouble(textFieldc.getText());
+
+        //calculate d
+        double d = b*b - 4.0*a*c;
+
+        //TODO - Check count of solutions
+
+        //solve if had 2 different solutions
+        double x1 = ( -b+Math.sqrt(d) )/( 2.0*a );
+        double x2 = ( -b-Math.sqrt(d) )/( 2.0*a );
+
+        String line1 = "x1 = "+Math.round(x1*100.0)/100.0; //TODO - Round
+        String line2 = "x2 = "+Math.round(x2*100.0)/100.0;
+
+        List<String> lines = new ArrayList<>();
+        lines.add(line1);
+        lines.add(line2);
+        ObservableList<String> linesFX = FXCollections.observableArrayList(lines);
+        listview_Solution.setItems(linesFX);
+
     }
 }
