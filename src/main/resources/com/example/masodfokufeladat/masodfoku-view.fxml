@@ -3,13 +3,18 @@
 <?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
 <VBox alignment="CENTER" minHeight="600.0" minWidth="800.0" spacing="20.0" xmlns="http://javafx.com/javafx/11.0.2" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.masodfokufeladat.MasodfokController">
     <padding>
         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
     </padding>
    <children>
-      <Label text="Quadrastic Equasiom" />
+      <Label prefHeight="58.0" prefWidth="213.0" text="Quadrastic Equasiom">
+         <font>
+            <Font size="20.0" />
+         </font>
+      </Label>
       <HBox prefHeight="100.0" prefWidth="200.0">
          <children>
             <TextField id="textFielda" fx:id="textFielda" alignment="CENTER_RIGHT" promptText="a">

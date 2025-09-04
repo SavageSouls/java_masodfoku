@@ -31,13 +31,22 @@ public class MasodfokController {
     }
     @FXML
     protected void onSolveButtonClick(){
-        // TODO - implement method
-        //System.out.println("onSolveButtonClickStart");
-
         //get a, b, c
-        double a = Double.parseDouble(textFielda.getText());
-        double b = Double.parseDouble(textFieldb.getText());
-        double c = Double.parseDouble(textFieldc.getText());
+        double a;
+        double b;
+        double c;
+
+        try {
+            a = Double.parseDouble(textFielda.getText());
+            b = Double.parseDouble(textFieldb.getText());
+            c = Double.parseDouble(textFieldc.getText());
+        } catch (NumberFormatException e) {
+            List<String> lines = new ArrayList<>();
+            lines.add("Please enter only valid Numbers!");
+            ObservableList<String> linesFX = FXCollections.observableArrayList(lines);
+            listview_Solution.setItems(linesFX);
+            return;
+        }
 
         //calculate d
         double d = b*b - 4.0*a*c;

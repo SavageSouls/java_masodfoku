@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox alignment="CENTER" minHeight="600.0" minWidth="800.0" spacing="20.0" xmlns="http://javafx.com/javafx/11.0.2" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.masodfokufeladat.MasodfokController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+   <children>
+      <Label prefHeight="58.0" prefWidth="213.0" text="Quadrastic Equasiom">
+         <font>
+            <Font size="20.0" />
+         </font>
+      </Label>
+      <HBox prefHeight="100.0" prefWidth="200.0">
+         <children>
+            <TextField id="textFielda" fx:id="textFielda" alignment="CENTER_RIGHT" promptText="a">
+               <HBox.margin>
+                  <Insets right="10.0" />
+               </HBox.margin>
+            </TextField>
+            <Label text="x²+">
+               <HBox.margin>
+                  <Insets right="10.0" />
+               </HBox.margin>
+            </Label>
+            <TextField id="textFieldb" fx:id="textFieldb" alignment="CENTER_RIGHT" promptText="b">
+               <HBox.margin>
+                  <Insets right="10.0" />
+               </HBox.margin>
+            </TextField>
+            <Label text="x+">
+               <HBox.margin>
+                  <Insets right="10.0" />
+               </HBox.margin>
+            </Label>
+            <TextField id="textFieldc" fx:id="textFieldc" alignment="TOP_RIGHT" promptText="c">
+               <HBox.margin>
+                  <Insets right="10.0" />
+               </HBox.margin>
+            </TextField>
+            <Label text="=0">
+               <HBox.margin>
+                  <Insets right="10.0" />
+               </HBox.margin>
+            </Label>
+         </children>
+      </HBox>
+      <Button id="buttonSolve" fx:id="buttonSolve" alignment="CENTER" mnemonicParsing="false" onAction="#onSolveButtonClick" text="Solve quadratic quation now" />
+      <ListView id="listview_Solution" fx:id="listview_Solution" prefHeight="200.0" prefWidth="200.0" />
+   </children>
+</VBox>
